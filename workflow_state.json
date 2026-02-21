@@ -44,12 +44,12 @@
   },
   "schedules": {
     "daily_content_schedule": {
-      "schedule_id": "699964be399dfadeac37e2f4",
+      "schedule_id": "69996cfe399dfadeac37e3bd",
       "agent_id": "699964b30fc64800c899bc50",
-      "cron_expression": "0 8 * * *",
+      "cron_expression": "0 15 * * *",
       "timezone": "Asia/Kolkata",
       "is_active": true,
-      "next_run_time": "2026-02-22T08:00:00+05:30"
+      "next_run_time": "2026-02-21T15:00:00+05:30"
     }
   },
   "metadata": {

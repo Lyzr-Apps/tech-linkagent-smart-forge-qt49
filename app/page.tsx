@@ -10,7 +10,7 @@ import { FiCopy, FiDownload, FiRefreshCw, FiPlay, FiPause, FiClock, FiCheck, FiA
 // ---------------------------------------------------------------------------
 const MANAGER_AGENT_ID = '699964b30fc64800c899bc50'
 const IMAGE_AGENT_ID = '699964b3deebc613f158659d'
-const SCHEDULE_ID = '699964be399dfadeac37e2f4'
+const SCHEDULE_ID = '69996cfe399dfadeac37e3bd'
 
 const AGENTS = [
   { id: MANAGER_AGENT_ID, name: 'Content Workflow Manager', role: 'Orchestrates the full content pipeline' },
@@ -562,7 +562,7 @@ export default function Page() {
               <div className="flex items-center gap-2">
                 <FiClock className="w-4 h-4 text-[hsl(0,0%,45%)]" />
                 <span className="text-xs text-[hsl(0,0%,55%)] font-mono uppercase tracking-wider">Schedule:</span>
-                <span className="text-sm text-[hsl(0,0%,92%)]">{schedule?.cron_expression ? cronToHuman(schedule.cron_expression) : 'Daily at 8:00'} IST</span>
+                <span className="text-sm text-[hsl(0,0%,92%)]">{schedule?.cron_expression ? cronToHuman(schedule.cron_expression) : 'Daily at 15:00'} IST</span>
               </div>
               <div className="flex items-center gap-2">
                 <StatusDot active={schedule?.is_active !== false} />
@@ -602,7 +602,7 @@ export default function Page() {
           {!displayData && !contentLoading && !contentError && (
             <div className="border border-[hsl(0,0%,18%)] bg-[hsl(0,0%,8%)] p-12 text-center mb-8">
               <FiFileText className="w-10 h-10 text-[hsl(0,0%,22%)] mx-auto mb-4" />
-              <p className="text-lg font-serif text-[hsl(0,0%,70%)] mb-2">Your first daily post will be generated at 8:00 AM IST.</p>
+              <p className="text-lg font-serif text-[hsl(0,0%,70%)] mb-2">Your first daily post will be generated at 3:00 PM IST.</p>
               <p className="text-sm text-[hsl(0,0%,45%)] mb-1">Click "Run Now" above to generate immediately, or toggle "Sample Data" to preview the layout.</p>
             </div>
           )}
