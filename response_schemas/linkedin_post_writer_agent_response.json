@@ -1,0 +1,22 @@
+{
+  "agent_name": "LinkedIn Post Writer Agent",
+  "agent_id": "6999649abbc45d3372ca0b2c",
+  "description": "Generates the complete LinkedIn post (hook, body, bullets, closing question, hashtags), poster headline (max 8 words), poster tagline, and detailed AI image prompt following the specified aesthetic guidelines",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "linkedin_post": "string",
+    "poster_headline": "string",
+    "poster_tagline": "string",
+    "ai_image_prompt": "string",
+    "hashtags": "string"
+  },
+  "example_response": {
+    "linkedin_post": "The future of software development just changed forever.\n\nYesterday, a groundbreaking tool was released that promises to cut development time in half...\n\nKey takeaways:\n- 60% faster development cycles\n- Built-in AI-powered code review\n- Seamless integration with existing workflows\n- Free tier for startups\n\nWhat tools are you most excited about in 2026?",
+    "poster_headline": "The Future of Dev Just Changed",
+    "poster_tagline": "A new era in software development begins today",
+    "ai_image_prompt": "A 1:1 square poster-style image with modern futuristic tech aesthetic, featuring clean geometric circuit board patterns flowing into neural network visualizations, professional color palette with deep navy blue background, teal accent lines, and electric blue highlights, abstract data flow elements, no text, high visual impact",
+    "hashtags": "#TechNews #AI #Innovation #Startups #SoftwareDevelopment #FutureOfWork"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Input", "nodeCategory": "input"},
+      {"id": "content_workflow_manager", "type": "Agent", "label": "Content Workflow Manager", "nodeCategory": "agent"},
+      {"id": "tech_news_research_agent", "type": "Agent", "label": "Tech News Research Agent", "nodeCategory": "agent"},
+      {"id": "news_summarizer_agent", "type": "Agent", "label": "News Summarizer Agent", "nodeCategory": "agent"},
+      {"id": "linkedin_post_writer_agent", "type": "Agent", "label": "LinkedIn Post Writer Agent", "nodeCategory": "agent"},
+      {"id": "poster_image_generator_agent", "type": "Agent", "label": "Poster Image Generator Agent", "nodeCategory": "agent"},
+      {"id": "scheduler_node", "type": "Agent", "label": "Scheduled: Daily at 8:00 AM IST", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "content_workflow_manager"},
+      {"source": "content_workflow_manager", "target": "tech_news_research_agent"},
+      {"source": "content_workflow_manager", "target": "news_summarizer_agent"},
+      {"source": "content_workflow_manager", "target": "linkedin_post_writer_agent"},
+      {"source": "content_workflow_manager", "target": "output_node"},
+      {"source": "input_node", "target": "poster_image_generator_agent"},
+      {"source": "poster_image_generator_agent", "target": "output_node"},
+      {"source": "scheduler_node", "target": "content_workflow_manager"}
+    ]
+  },
+  "agents": [
+    {
+      "id": "69996499730bbd74d53e8b5f",
+      "name": "Tech News Research Agent",
+      "type": "sub-agent",
+      "role": "Tech News Research Specialist",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "managed_by": "699964b30fc64800c899bc50"
+    },
+    {
+      "id": "69996499e3502b03b1c6dfad",
+      "name": "News Summarizer Agent",
+      "type": "sub-agent",
+      "role": "News Content Summarizer",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "managed_by": "699964b30fc64800c899bc50"
+    },
+    {
+      "id": "6999649abbc45d3372ca0b2c",
+      "name": "LinkedIn Post Writer Agent",
+      "type": "sub-agent",
+      "role": "LinkedIn Content Strategist",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "managed_by": "699964b30fc64800c899bc50"
+    },
+    {
+      "id": "699964b30fc64800c899bc50",
+      "name": "Content Workflow Manager",
+      "type": "manager",
+      "role": "Content Pipeline Orchestrator",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "69996499730bbd74d53e8b5f",
+        "69996499e3502b03b1c6dfad",
+        "6999649abbc45d3372ca0b2c"
+      ]
+    },
+    {
+      "id": "699964b3deebc613f158659d",
+      "name": "Poster Image Generator Agent",
+      "type": "independent",
+      "role": "AI Poster Image Creator",
+      "provider": "google",
+      "model": "gemini-2.5-pro",
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "image_output_config": {"model": "dall-e-3"}
+    }
+  ],
+  "schedule": {
+    "schedule_id": "699964be399dfadeac37e2f4",
+    "agent_id": "699964b30fc64800c899bc50",
+    "cron_expression": "0 8 * * *",
+    "timezone": "Asia/Kolkata",
+    "message": "Generate today's trending tech news LinkedIn post with poster headline, tagline, and AI image prompt",
+    "is_active": true,
+    "next_run_time": "2026-02-22T08:00:00+05:30"
+  }
+}

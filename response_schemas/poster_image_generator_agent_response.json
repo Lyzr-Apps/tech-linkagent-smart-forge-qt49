@@ -1,0 +1,25 @@
+{
+  "agent_name": "Poster Image Generator Agent",
+  "agent_id": "699964b3deebc613f158659d",
+  "description": "Takes the AI image prompt from the workflow output and generates a 1:1 square poster-style image with modern futuristic tech aesthetic, clean design, and professional color palette",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "has_module_outputs": true,
+  "image_output_config": {"model": "dall-e-3"},
+  "response_schema": {
+    "image_description": "string",
+    "generation_status": "string"
+  },
+  "example_response": {
+    "image_description": "A futuristic 1:1 square poster featuring flowing neural network patterns in deep blues and teals with electric accent highlights, clean geometric design elements, abstract circuit board patterns, no text",
+    "generation_status": "success"
+  },
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/generated-poster.png"
+      }
+    ]
+  }
+}

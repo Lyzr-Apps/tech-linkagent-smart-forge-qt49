@@ -1,0 +1,18 @@
+{
+  "agent_name": "News Summarizer Agent",
+  "agent_id": "69996499e3502b03b1c6dfad",
+  "description": "Takes the identified news story and produces a concise 4-6 sentence summary that avoids jargon and focuses on impact and relevance",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "summary": "string",
+    "impact_statement": "string",
+    "relevance": "string"
+  },
+  "example_response": {
+    "summary": "A major tech company has launched a new product that changes how developers build applications. The tool reduces development time by 60% and is already being adopted by leading startups. Industry experts predict this will reshape the software development landscape within the next year.",
+    "impact_statement": "This launch could accelerate the pace of software innovation and lower barriers to entry for new startups.",
+    "relevance": "Tech founders and product leaders should evaluate this tool as it could significantly reduce their development costs and time-to-market."
+  }
+}

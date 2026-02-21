@@ -1,0 +1,22 @@
+{
+  "agent_name": "Tech News Research Agent",
+  "agent_id": "69996499730bbd74d53e8b5f",
+  "description": "Searches the web for the top trending global tech story from the last 24 hours, focusing on AI tools, startup launches, funding, product releases, and breakthrough innovations",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "trending_story_title": "string",
+    "source": "string",
+    "key_details": "string",
+    "why_trending": "string",
+    "url": "string"
+  },
+  "example_response": {
+    "trending_story_title": "OpenAI Launches GPT-5 with Reasoning Capabilities",
+    "source": "TechCrunch",
+    "key_details": "OpenAI has released GPT-5, featuring advanced reasoning and multimodal capabilities that set a new benchmark in AI performance.",
+    "why_trending": "This represents a significant leap in AI capabilities, impacting developers, businesses, and the broader tech ecosystem.",
+    "url": "https://techcrunch.com/example"
+  }
+}
